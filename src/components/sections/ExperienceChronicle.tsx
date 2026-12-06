@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { History } from "lucide-react";
+import { ArrowUpRight, History } from "lucide-react";
 import { EXPERIENCES } from "@/data/experience";
 import { calculateTenure, cn, formatPeriod } from "@/lib/utils";
 
@@ -88,9 +88,25 @@ export function ExperienceChronicle({ className }: ExperienceChronicleProps) {
                 >
                   —
                 </span>
-                <span className="font-sans text-sm sm:text-base font-semibold text-accent">
-                  {exp.company}
-                </span>
+                {exp.companyUrl ? (
+                  <a
+                    href={exp.companyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit ${exp.company}'s website (opens in a new tab)`}
+                    className="group inline-flex items-center gap-1 font-sans text-sm sm:text-base font-semibold text-accent underline-offset-4 decoration-accent/50 hover:underline hover:decoration-accent transition-colors"
+                  >
+                    {exp.company}
+                    <ArrowUpRight
+                      className="w-3.5 h-3.5 text-accent/70 group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 shrink-0"
+                      aria-hidden="true"
+                    />
+                  </a>
+                ) : (
+                  <span className="font-sans text-sm sm:text-base font-semibold text-accent">
+                    {exp.company}
+                  </span>
+                )}
               </div>
 
               {/* Deliverables Bullet Points with Terracotta ↳ Glyphs */}
