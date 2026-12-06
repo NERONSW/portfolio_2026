@@ -2,6 +2,7 @@ export interface ExperienceChronicleItem {
   id: string;
   role: string;
   company: string;
+  companyUrl?: string;
   startDate: string;
   endDate?: string | null;
   isCurrent?: boolean;
@@ -15,6 +16,7 @@ export const EXPERIENCES: ExperienceChronicleItem[] = [
     id: "procons_aus",
     role: "Full-Stack Developer (Consultant)",
     company: "Procons Australia",
+    companyUrl: "https://proconsinfotech.com.au/",
     startDate: "2026-08",
     endDate: null,
     isCurrent: true,
@@ -30,6 +32,7 @@ export const EXPERIENCES: ExperienceChronicleItem[] = [
     id: "hrc-labs-fullstack",
     role: "Full-Stack Developer",
     company: "HRC Labs (K1)",
+    companyUrl: "https://k1app.com/",
     startDate: "2023-06",
     endDate: "2025-07",
     location: "Colombo, SL",
@@ -52,6 +55,7 @@ export const EXPERIENCES: ExperienceChronicleItem[] = [
     id: "arimac-se-2",
     role: "Software Engineer II",
     company: "Arimac",
+    companyUrl: "https://arimac.digital/",
     startDate: "2022-04",
     endDate: "2023-06",
     location: "Colombo, SL",
@@ -69,6 +73,7 @@ export const EXPERIENCES: ExperienceChronicleItem[] = [
     id: "arimac-se-1",
     role: "Software Engineer I",
     company: "Arimac",
+    companyUrl: "https://arimac.digital/",
     startDate: "2021-06",
     endDate: "2022-04",
     location: "Colombo, SL",
