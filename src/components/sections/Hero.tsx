@@ -19,6 +19,15 @@ export function Hero({
 }: HeroProps) {
   const formattedCount = String(projectCount).padStart(2, "0");
 
+  // SSR-safe December-only guard. `getMonth()` is 0-indexed (11 === December).
+  // Evaluated in an effect (not during render) so server HTML and the client's
+  // first paint always match — no hydration mismatch — and it hides on Jan 1.
+  const [isDecember, setIsDecember] = React.useState(false);
+
+  React.useEffect(() => {
+    setIsDecember(new Date().getMonth() === 11);
+  }, []);
+
   // Programmatic scroll handler that bypasses hash-matching checks
   const handleScrollToWorks = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -62,7 +71,18 @@ export function Hero({
           transition={{ duration: 0.5, delay: 0.1, ease: [0.25, 1, 0.5, 1] }}
           className="text-3xl sm:text-5xl lg:text-[54px] leading-[1.12] tracking-tight font-sans font-medium text-text-primary"
         >
-          Full-Stack Software Engineer specializing in{" "}
+          <span className="relative inline-block">
+            F
+            {isDecember && (
+              <img
+                src="/hat-santa.svg"
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute -top-2 -left-3.5 sm:-top-2.5 sm:-left-4 lg:-top-3 lg:-left-5 w-9 sm:w-11 lg:w-13 max-w-none h-auto -rotate-12 drop-shadow-[0_3px_6px_rgba(0,0,0,0.35)]"
+              />
+            )}
+          </span>
+          ull-Stack Software Engineer specializing in{" "}
           <span className="italic font-serif font-normal text-accent">
             scalable web platforms
           </span>{" "}
