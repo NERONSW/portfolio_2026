@@ -19,7 +19,6 @@ export function Navbar() {
   const [isOpen, setIsOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
   const [activeSection, setActiveSection] = React.useState<string>("");
-  const [isDecember, setIsDecember] = React.useState(false);
 
   // Handle header background styling on scroll
   React.useEffect(() => {
@@ -28,12 +27,6 @@ export function Navbar() {
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Seasonal overlay gate: computed on the client to avoid SSR/client
-  // hydration mismatches (server renders `false`, flips on after mount).
-  React.useEffect(() => {
-    setIsDecember(new Date().getMonth() === 11);
   }, []);
 
   // Dynamic Scroll State Sync via IntersectionObserver
@@ -141,31 +134,8 @@ export function Navbar() {
             }}
             className="group flex items-center gap-2 font-mono text-xs font-semibold tracking-tight text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            <span className="relative inline-flex">
-              <span className="text-text-primary transition-colors group-hover:text-accent">
-                NW<span className="text-accent">.</span>
-              </span>
-              {isDecember && (
-                <svg
-                  viewBox="0 0 32 32"
-                  className="absolute -top-2.5 -left-2 -rotate-12 w-5 h-5 pointer-events-none select-none"
-                  aria-hidden="true"
-                  fill="none"
-                >
-                  {/* Cap body — muted terracotta crimson */}
-                  <path
-                    d="M5 21 C6 14 8 8.5 12.5 6 C15.5 4.4 18.5 4 21 4.6 C23.2 5.2 24.5 7 25.3 9.2 C24 8.4 22.5 7.4 21 6.9 C20.3 10.3 17.3 14.6 13.2 17.6 C10 20 7 21.4 5 21.8 Z"
-                    fill="#C84B31"
-                  />
-                  {/* Base trim — warm cream */}
-                  <path
-                    d="M3.2 21.4 C6 20.8 9 20.2 11 19.2 L20 15.6 C23.2 14.4 26 14.8 27.6 16.6 C28.4 17.9 27.6 19.3 25.2 19.8 C19 20.8 11.2 22 6.8 22.6 C5.6 22.7 4 22.2 3.2 21.4 Z"
-                    fill="#F5F2EB"
-                  />
-                  {/* Pom-pom — warm cream */}
-                  <circle cx="24.6" cy="8.2" r="3.3" fill="#F5F2EB" />
-                </svg>
-              )}
+            <span className="text-text-primary transition-colors group-hover:text-accent">
+              NW<span className="text-accent">.</span>
             </span>
           </a>
 
