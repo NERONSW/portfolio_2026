@@ -243,6 +243,11 @@
     _Styling:_ Translucent/Ivory surface with 1px border (`bg-surface border border-hairline hover:border-text-primary`).
   - **Right Badge:** Monospace tag `Full Working Rights in Australia | MEL, AU`.
 
+- **December Festive Mode (Seasonal):**
+  - **Activation:** Decorations render only during December. Guarded by an SSR-safe client effect — `useState(false)` then `useEffect(() => setIsDecember(new Date().getMonth() === 11))` — so the server HTML and the client's first paint always match (no hydration mismatch), and the treatment removes itself on 1 January (month index `11`).
+  - **Santa Hat:** `public/hat-santa.svg` — a transparent-background inline SVG (crimson body, soft grey shading, white fur trim & pom-pom), mounted as a decorative `<img src="/hat-santa.svg" alt="" aria-hidden="true">` so it is ignored by screen readers and crawlers.
+  - **Placement & Sizing:** Only the capital `F` in the headline is wrapped in `<span className="relative inline-block">`. The hat overlays that glyph absolutely (`-top-2 -left-3.5 sm:-top-2.5 sm:-left-4 lg:-top-3 lg:-left-5`, `w-9 sm:w-11 lg:w-13`), tilted `-rotate-12`, with `drop-shadow-[0_3px_6px_rgba(0,0,0,0.35)]` and `pointer-events-none select-none max-w-none h-auto`, so the brim rests on the letter without affecting layout, overflow, or hit-testing.
+
 ---
 
 ### 6.3 Section 01 // Architectural Manifesto
